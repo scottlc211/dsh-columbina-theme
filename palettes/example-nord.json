@@ -1,0 +1,19 @@
+{
+  "id": "example-nord",
+  "name": { "zh": "北境（投放示例）", "en": "Nord (drop-in example)" },
+  "swatch": "#5e81ac",
+  "light": {
+    "wallpaper": "",
+    "inputColor": "#e5e9f0",
+    "sidebarColor": "#eceff4",
+    "fontColor": "#2e3440",
+    "maskColor": ""
+  },
+  "dark": {
+    "wallpaper": "",
+    "inputColor": "#2e3440",
+    "sidebarColor": "#3b4252",
+    "fontColor": "#d8dee9",
+    "maskColor": ""
+  }
+}

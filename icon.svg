@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <title>dsh-columbina-theme</title>
+  <defs>
+    <linearGradient id="cbt-v" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff6bcb"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="cbt-h" x1="2" y1="12" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <radialGradient id="cbt-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </radialGradient>
+  </defs>
+  <path d="M12 2.4c2.6 2.8 3.9 5.9 3.9 9.6s-1.3 6.8-3.9 9.6c-2.6-2.8-3.9-5.9-3.9-9.6S9.4 5.2 12 2.4Z" fill="url(#cbt-v)" fill-opacity="0.28" stroke="url(#cbt-v)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M2.4 12c2.8-2.6 5.9-3.9 9.6-3.9s6.8 1.3 9.6 3.9c-2.8 2.6-5.9 3.9-9.6 3.9S5.2 14.6 2.4 12Z" fill="url(#cbt-h)" fill-opacity="0.28" stroke="url(#cbt-h)" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="12" cy="12" r="2.2" fill="url(#cbt-core)"/>
+</svg>

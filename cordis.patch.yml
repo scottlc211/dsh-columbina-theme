@@ -1,0 +1,8 @@
+# dsh-columbina-theme 的挂载声明。
+#
+# 默认不写 config：插件每个设置项都有内置默认值，而 profile 里同 id 的条目
+# 会整体替换掉 config，一旦在这里写死默认值，用户的自定义就再也生效不了。
+# 需要改默认值，请在自己的 profile 的 cordis.patch.yml 里写同 id 的 config。
+- insert:
+    - id: dsh-columbina-theme
+      name: dsh-columbina-theme

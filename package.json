@@ -1,0 +1,80 @@
+{
+  "name": "dsh-columbina-theme",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "main": "src/index.js",
+  "description": "Switchable colour palettes for DeepSeekRuntime (Columbina's light and dark values), plus a boot animation that plays a video and falls back to a built-in CSS one.",
+  "author": "dsh-columbina-theme contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scottlc211/dsh-columbina-theme.git"
+  },
+  "homepage": "https://github.com/scottlc211/dsh-columbina-theme#readme",
+  "bugs": {
+    "url": "https://github.com/scottlc211/dsh-columbina-theme/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "theme",
+    "skin",
+    "palette",
+    "dark-mode",
+    "boot-animation",
+    "splash"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./lib/client.js",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "palettes",
+    "assets",
+    "scripts",
+    "cordis.patch.yml",
+    "icon.svg",
+    "icon.png",
+    "README.md",
+    "DESIGN.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-settings-plugins",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "scripts": {
+    "check": "node --check src/index.js && node --check src/palettes.js && node --check src/theme.js && node --check src/boot-screen.js && node --check src/liquid-glass-shader.js && node --check src/wallpaper-engine.js && node --check lib/client.js",
+    "prepack": "npm run check"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.5"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  }
+}
