@@ -1,5 +1,5 @@
 {
-  "name": "dsh-columbina-theme",
+  "name": "@scottlc/dsh-columbina-theme",
   "version": "0.1.0",
   "private": false,
   "type": "module",
@@ -7,6 +7,9 @@
   "description": "Switchable colour palettes for DeepSeekRuntime (Columbina's light and dark values), plus a boot animation that plays a video and falls back to a built-in CSS one.",
   "author": "dsh-columbina-theme contributors",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/scottlc211/dsh-columbina-theme.git"
@@ -37,8 +40,8 @@
     "src",
     "lib",
     "palettes",
-    "assets",
-    "scripts",
+    "assets/README.md",
+    "scripts/*.py",
     "cordis.patch.yml",
     "icon.svg",
     "icon.png",

@@ -11,23 +11,89 @@
 
 ## 装
 
+三种装法，按国内网络的可靠性排序。
+
+### 1. npm（推荐）
+
+```powershell
+dsh plugin add @scottlc/dsh-columbina-theme
+# 桌面端加 --profile desktop，Web 端加 --profile web，不带则用当前 profile
 ```
-C:\Users\Administrator\.dsh\profiles\desktop\node_modules\dsh-columbina-theme\
+
+registry 安装**不经过**宿主对 github.com 的连通性预检，还能落到 npmmirror 镜像上，
+国内网络基本不会因为连不上 GitHub 而失败。
+
+### 2. GitHub 源
+
+```powershell
+dsh plugin add github:scottlc211/dsh-columbina-theme
 ```
 
-1. 把整个目录拷进上面的路径；
-2. 在 profile 的 `package.json` 里加依赖与 bundle：
+⚠️ 这条路径会先跑一次 `git ls-remote` 探 github.com，**默认 5 秒超时**
+（`@deepseek-ai/dsh-plugin-manager` 的 `githubConnectionTimeoutMs`）。
+超时报 `dsh: connection to github.com timed out after 5000ms`，此时 pnpm 还没启动，
+`package.json` / `pnpm-lock.yaml` 都不会被改动，重试即可。见下面「连不上 GitHub」。
 
-   ```json
-   {
-     "dependencies": { "dsh-columbina-theme": "0.1.0" },
-     "dsh": { "profile": { "bundles": ["dsh-columbina-theme"] } }
-   }
-   ```
+### 3. 本机 link（开发调试）
 
-3. 重启 DSH。设置 → 通用里会出现「哥伦比娅主题」卡片。
+```powershell
+dsh plugin --profile desktop add link:C:\path\to\dsh-columbina-theme
+```
+
+或者手动：把整个目录拷进 `$DSH_HOME/profiles/<profile>/node_modules/@scottlc/dsh-columbina-theme`，
+再在 profile 的 `package.json` 里加依赖与 bundle（**键名必须是带 scope 的完整包名**，
+要和插件自己的 `package.json` 的 `name`、`cordis.patch.yml` 的 `name:` 三处一致）：
+
+```json
+{
+  "dependencies": { "@scottlc/dsh-columbina-theme": "file:C:/path/to/dsh-columbina-theme" },
+  "dsh": { "profile": { "bundles": ["@scottlc/dsh-columbina-theme"] } }
+}
+```
+
+装完重启 DSH，并硬刷新浏览器（Ctrl+F5）。设置 → 通用里出现「哥伦比娅主题」卡片即成功。
 
 > 没装成也不会崩：所有导入都在 `try/catch` 里，失败只是没有卡片。
+
+### 连不上 GitHub：`timed out after 5000ms`
+
+**浏览器能打开 github.com 不能证明 git 能连** —— 浏览器走 Windows 系统代理，
+而 `git` 只认 `git config` 的 `http.proxy` 和 `http_proxy` / `https_proxy` / `ALL_PROXY` 环境变量，
+从来不读系统代理。宿主的检查跑的正是 `git ls-remote`。
+
+先看真实错误（这一步决定后面哪种办法有用）：
+
+```
+$DSH_HOME/profiles/<profile>/.plugin-manager/logs/github-connection-*/git.log
+```
+
+按命中率排：
+
+1. **改用 npm 装**（上面第 1 种）。最省事，绕开整段检查。
+2. **给 git 单独配代理**，保留 GitHub 安装方式：
+
+   ```powershell
+   git config --global http.https://github.com.proxy http://127.0.0.1:7890   # 端口换成自己的
+   git ls-remote https://github.com/scottlc211/dsh-columbina-theme HEAD      # 先验证通
+   ```
+
+3. **调大超时**（只能救"慢"，救不了"连不上"）。在 `$DSH_HOME/profiles/<profile>/cordis.patch.yml` 里加：
+
+   ```yaml
+   - id: plugin-manager
+     name: "@deepseek-ai/dsh-plugin-manager"
+     config:
+       githubConnectionTimeoutMs: 30000   # 单位 ms，最小 1000
+   ```
+
+   注意 patch 是**整体替换**该行的 `config`，不是合并；改完重启 DSH。
+
+### 壁纸与 Wallpaper Engine
+
+**不需要装 Wallpaper Engine。** 插件自带壁纸、自定义上传、启动动画、液态玻璃全都不依赖 WE；
+只有这三件事会用到本机 WE 的创意工坊（AppID `431960`）目录：
+扫到壁纸清单、从 `scene.pkg` 抽内嵌媒体、离屏 Scene 实时捕获（仅 Windows，且需要 Python 3）。
+没装 WE 时那一段列表为空，其余功能照常。
 
 ## 用
 
@@ -93,7 +159,7 @@ $DSH_HOME/storages/dsh-columbina-theme/themes/
 ### 4. 编程接口（给别的插件）
 
 ```js
-import { createPaletteRegistry } from 'dsh-columbina-theme'
+import { createPaletteRegistry } from '@scottlc/dsh-columbina-theme'
 
 const registry = createPaletteRegistry()
 const dispose = registry.register({ id: 'acme-dark', name: { zh: 'ACME' }, light: {...}, dark: {...} })
@@ -179,4 +245,13 @@ const dispose = registry.register({ id: 'acme-dark', name: { zh: 'ACME' }, light
 | `src/boot-screen.js` | 启动动画脚本文本 + 样式 |
 | `lib/client.js` | 浏览器包：主题应用、皮肤层、设置卡片 |
 | `palettes/` | 随包投放的调色板示例 |
+| `src/liquid-glass-shader.js` | 液态玻璃的 WebGL 着色器 |
+| `src/wallpaper-engine.js` | 可选扩展：扫本地 WE 创意工坊、解析 `scene.pkg`、激活离屏 Scene |
+| `scripts/activate_we_scene.py` | 上面那条的 Windows 侧实现（`ctypes` 调 Win32，需 Python 3） |
+| `assets/` | 壁纸与启动短片的落地目录，**不上 npm**（见下） |
+| [PUBLISH.md](PUBLISH.md) | 发 npm / 提市场的可执行清单 |
 | [DESIGN.md](DESIGN.md) | 设计取舍与逐项对照上游 |
+
+> `assets/` 里的图片和视频是作者自用素材，`package.json` 的 `files` 只放行 `assets/README.md`，
+> 所以 `npm pack` / `npm publish` 不会把它们带上；本机 link 安装仍然能用。
+> 用户自己的素材放 `$DSH_HOME/storages/dsh-columbina-theme/{backgrounds,videos,themes}/`。

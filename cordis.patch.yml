@@ -5,4 +5,5 @@
 # 需要改默认值，请在自己的 profile 的 cordis.patch.yml 里写同 id 的 config。
 - insert:
     - id: dsh-columbina-theme
-      name: dsh-columbina-theme
+      # 必须是发布到 npm 的完整包名（scoped 要加引号：YAML 里 @ 是保留指示符）。
+      name: '@scottlc/dsh-columbina-theme'
