@@ -33,7 +33,7 @@ import {
 
 export const name = 'dsh-columbina-theme'
 
-export const version = '0.1.0'
+export const version = '0.1.1'
 
 /** 需要 webServer 才能注册路由；没有它插件照样能注入首帧样式。 */
 export const inject = ['webServer']
